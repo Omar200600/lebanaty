@@ -1,1 +1,573 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لبانيتنا | LOBANETA — متجر اللبان الذكر الحوجري</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --emerald: #123528;
+      --emerald-soft: #1d4e3b;
+      --cream: #f8f3e8;
+      --sand: #ece1cb;
+      --gold: #c99d48;
+      --gold-light: #e7c985;
+      --ink: #12261e;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Cairo", sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+    }
+    .gold-grad {
+      background: linear-gradient(135deg, #ebd092 0%, #c99d48 55%, #9f7527 100%);
+      color: #123528;
+    }
+    .emerald-grad {
+      background: radial-gradient(circle at top right, #235c46 0%, #123528 65%, #0b2219 100%);
+    }
+    .nav-pill {
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      border: 1px solid rgba(201, 157, 72, 0.35);
+      background: #fff;
+      color: #123528;
+      transition: all 0.15s ease;
+    }
+    .nav-pill:hover, .nav-pill.active {
+      background: #123528;
+      color: #f4dca3;
+      border-color: #123528;
+    }
+    .card-hover {
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px rgba(18, 53, 40, 0.12);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Top Announcement Bar -->
+  <div class="bg-[#0b2219] text-[#f4dca3] text-xs py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="font-bold">✨ لبانيتنا | LOBANETA — لبان ذكر حوجري أصيل • شحن خليجي ودولي • أسعار تجزئة وجملة</div>
+      <div class="flex items-center gap-2">
+        <label for="currency-select" class="text-[11px] text-[#e2d4b5]">العملة:</label>
+        <select id="currency-select" class="bg-[#184433] text-[#f4dca3] border border-[#c99d48]/50 rounded-lg px-2 py-0.5 text-xs font-bold outline-none">
+          <option value="USD">USD ($)</option>
+          <option value="OMR">OMR (ر.ع)</option>
+          <option value="SAR">SAR (ر.س)</option>
+          <option value="AED">AED (د.إ)</option>
+        </select>
+      </div>
+    </div>
+  </div>
 
+  <!-- Sticky Header & Storefront Navigation -->
+  <header class="sticky top-0 z-30 bg-[#f8f3e8]/95 backdrop-blur border-b border-[#c99d48]/35 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-10 h-10 rounded-2xl emerald-grad flex items-center justify-center text-[#f4dca3] font-black text-lg border border-[#c99d48]">ل</div>
+        <div>
+          <div class="text-base font-black text-[#123528] leading-none">لبانيتنا</div>
+          <div class="text-[10px] font-bold text-[#8a621c] tracking-wider">LOBANETA • HOJARI</div>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-1.5 overflow-x-auto">
+        <a href="#top" class="nav-pill active">الرئيسية</a>
+        <a href="#shop" class="nav-pill">المتجر</a>
+        <a href="#grades" class="nav-pill">الدرجات</a>
+        <a href="#bundles" class="nav-pill">الباقات</a>
+        <a href="#skincare" class="nav-pill">العناية</a>
+        <a href="#routine" class="nav-pill">الروتين</a>
+        <a href="#branches" class="nav-pill">الفروع</a>
+        <a href="#wholesale" class="nav-pill">الجملة</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="#wholesale" class="hidden sm:inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-[#123528]/25 text-xs font-extrabold text-[#123528] hover:bg-[#ece1cb]">
+          طلب جملة
+        </a>
+        <button id="open-cart-btn" class="gold-grad px-3.5 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 shadow cursor-pointer">
+          <span>🛒</span>
+          <span>السلة</span>
+          <span id="cart-count" class="bg-[#123528] text-[#f4dca3] rounded-full px-1.5 py-0.5 text-[10px]">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Quick Action Strip -->
+    <div class="lg:hidden px-4 pb-2.5 flex items-center gap-1.5 overflow-x-auto">
+      <a href="#shop" class="nav-pill">المتجر</a>
+      <a href="#grades" class="nav-pill">الدرجات</a>
+      <a href="#bundles" class="nav-pill">الباقات</a>
+      <a href="#skincare" class="nav-pill">العناية</a>
+      <a href="#routine" class="nav-pill">الروتين</a>
+      <a href="#branches" class="nav-pill">الفروع</a>
+      <a href="#wholesale" class="nav-pill">الجملة</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="emerald-grad text-[#f8f3e8] relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 py-12 md:py-16 grid md:grid-cols-12 gap-8 items-center">
+      <div class="md:col-span-7 space-y-5">
+        <div class="inline-flex items-center gap-2 bg-white/10 border border-[#e7c985]/40 rounded-full px-3.5 py-1 text-xs font-bold text-[#f4dca3]">
+          <span>🇴🇲</span>
+          <span>فرز شفاف • عبوات محكمة • تجربة شراء أسرع</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-black leading-tight text-white">
+          نقاء <span class="text-[#e7c985]">اللبان الحوجري</span> في متجر عصري يليق بالثقة
+        </h1>
+        <p class="text-sm sm:text-base text-[#e6dcc6] leading-relaxed max-w-2xl">
+          صُمّم متجر <strong>لبانيتنا</strong> ليجمع بين وضوح الدرجات والباقات اليومية وسرعة الطلب للتجزئة والجملة، مع مقارنة مباشرة للأسعار وحاسبة سلة فورية عبر واتساب.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a href="#shop" class="gold-grad px-6 py-3 rounded-2xl text-sm font-black shadow-lg">تسوق الآن</a>
+          <a href="#grades" class="px-5 py-3 rounded-2xl border border-[#e7c985]/60 text-sm font-extrabold text-[#f4dca3] hover:bg-white/10">دليل الدرجات</a>
+          <a href="#bundles" class="px-5 py-3 rounded-2xl bg-white/10 text-sm font-extrabold text-white hover:bg-white/20">باقات الضيافة</a>
+          <a href="#wholesale" class="px-5 py-3 rounded-2xl bg-[#0b2219] border border-[#c99d48]/50 text-sm font-extrabold text-[#e7c985]">بوابة الجملة</a>
+        </div>
+      </div>
+
+      <div class="md:col-span-5">
+        <div class="bg-[#f8f3e8] text-[#123528] rounded-3xl p-6 border-2 border-[#e7c985] shadow-2xl space-y-4">
+          <div class="flex items-center justify-between border-b border-[#c99d48]/30 pb-3">
+            <span class="text-xs font-black text-[#8a621c]">ميزة التفوق في لبانيتنا</span>
+            <span class="text-xs font-extrabold bg-[#123528] text-[#f4dca3] px-2.5 py-0.5 rounded-full">شفافية كاملة</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div class="bg-[#ece1cb] rounded-2xl p-3.5">
+              <div class="font-black text-base text-[#123528]">4 درجات</div>
+              <div class="text-[#3d5c4e] font-semibold mt-0.5">حوجري، نجدي، شزري، شعبي</div>
+            </div>
+            <div class="bg-[#ece1cb] rounded-2xl p-3.5">
+              <div class="font-black text-base text-[#123528]">تجزئة + جملة</div>
+              <div class="text-[#3d5c4e] font-semibold mt-0.5">خصم كراتين 12 عبوة</div>
+            </div>
+            <div class="bg-[#ece1cb] rounded-2xl p-3.5">
+              <div class="font-black text-base text-[#123528]">روتين يومي</div>
+              <div class="text-[#3d5c4e] font-semibold mt-0.5">منقوع، بخور، عناية، هدايا</div>
+            </div>
+            <div class="bg-[#ece1cb] rounded-2xl p-3.5">
+              <div class="font-black text-base text-[#123528]">طلب فوري</div>
+              <div class="text-[#3d5c4e] font-semibold mt-0.5">سلة ذكية + واتساب</div>
+            </div>
+          </div>
+          <div id="hero-status" class="text-[11px] font-bold text-[#3d5c4e] bg-white rounded-xl px-3 py-2 border border-[#c99d48]/30">
+            جاهز للمقارنة والعرض أمام العميل • اختر أي قسم للبدء.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop & Filterable Catalog -->
+  <section id="shop" class="max-w-7xl mx-auto px-4 py-14 w-full">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
+      <div>
+        <div class="text-xs font-black text-[#8a621c]">المتجر المتكامل</div>
+        <h2 class="text-2xl sm:text-3xl font-black text-[#123528]">منتجات لبانيتنا المختارة</h2>
+      </div>
+      <div id="filter-bar" class="flex flex-wrap gap-2">
+        <button data-filter="all" class="filter-btn nav-pill active cursor-pointer">الكل</button>
+        <button data-filter="resin" class="filter-btn nav-pill cursor-pointer">لبان للشرب والمضغ</button>
+        <button data-filter="incense" class="filter-btn nav-pill cursor-pointer">البخور والعيدان</button>
+        <button data-filter="skincare" class="filter-btn nav-pill cursor-pointer">العناية بالبشرة</button>
+        <button data-filter="bundles" class="filter-btn nav-pill cursor-pointer">الباقات</button>
+      </div>
+    </div>
+
+    <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </section>
+
+  <!-- Grades Guide (Inspired by clear grading comparison without medical claims) -->
+  <section id="grades" class="bg-[#ece1cb]/70 border-y border-[#c99d48]/30 py-14">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="max-w-2xl mb-8">
+        <div class="text-xs font-black text-[#8a621c]">دليل الفرز والشفافية</div>
+        <h2 class="text-2xl sm:text-3xl font-black text-[#123528]">الفرق بين درجات اللبان الحوجري</h2>
+        <p class="text-sm text-[#3d5c4e] mt-1">شرح مختصر وصادق يساعد المشتري على اختيار الدرجة المناسبة للاستخدام اليومي أو الإهداء.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-3xl p-5 border border-[#c99d48]/45 card-hover">
+          <div class="text-xs font-black text-[#8a621c]">الدرجة الأولى</div>
+          <h3 class="text-lg font-black text-[#123528] mt-1">حوجري أخضر ملكي</h3>
+          <p class="text-xs text-[#3d5c4e] mt-2 leading-relaxed">فصوص مختارة بعناية بلون فاتح مائل للاخضرار، مثالية للنقع والهدايا الفاخرة.</p>
+        </div>
+        <div class="bg-white rounded-3xl p-5 border border-[#c99d48]/45 card-hover">
+          <div class="text-xs font-black text-[#8a621c]">الدرجة الثانية</div>
+          <h3 class="text-lg font-black text-[#123528] mt-1">نجدي صافي</h3>
+          <p class="text-xs text-[#3d5c4e] mt-2 leading-relaxed">توازن ممتاز بين النقاء والسعر، مناسب للاستخدام المنزلي المنتظم والمضغ الخفيف.</p>
+        </div>
+        <div class="bg-white rounded-3xl p-5 border border-[#c99d48]/45 card-hover">
+          <div class="text-xs font-black text-[#8a621c]">للتعطير والمجالس</div>
+          <h3 class="text-lg font-black text-[#123528] mt-1">شزري عطري</h3>
+          <p class="text-xs text-[#3d5c4e] mt-2 leading-relaxed">فصوص غنية بالزيوت العطرية تمنح فوحاناً واضحاً عند التبخير في المجالس.</p>
+        </div>
+        <div class="bg-white rounded-3xl p-5 border border-[#c99d48]/45 card-hover">
+          <div class="text-xs font-black text-[#8a621c]">اقتصادي للتجار</div>
+          <h3 class="text-lg font-black text-[#123528] mt-1">شعبي / جملة</h3>
+          <p class="text-xs text-[#3d5c4e] mt-2 leading-relaxed">خيار عملي للمحلات والموزعين والخلطات اليومية بكلفة مدروسة.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bundles Section -->
+  <section id="bundles" class="max-w-7xl mx-auto px-4 py-14 w-full">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-7">
+      <div>
+        <div class="text-xs font-black text-[#8a621c]">توفير ذكي</div>
+        <h2 class="text-2xl sm:text-3xl font-black text-[#123528]">الباقات الجاهزة للضيافة والإهداء</h2>
+      </div>
+      <a href="#wholesale" class="text-xs font-black text-[#123528] underline">اطلب باقات مخصصة للشركات</a>
+    </div>
+    <div class="grid md:grid-cols-3 gap-5">
+      <div class="emerald-grad text-white rounded-3xl p-6 border border-[#e7c985]/50 flex flex-col justify-between">
+        <div>
+          <div class="text-xs font-black text-[#e7c985]">باقة الضيافة الخليجية</div>
+          <h3 class="text-xl font-black mt-1">مجلس الحوجري الفاخر</h3>
+          <p class="text-xs text-[#e6dcc6] mt-2">250 جم حوجري أخضر + عيدان اللبان 10 روائح + علبة إهداء فاخرة.</p>
+        </div>
+        <div class="mt-6 flex items-center justify-between">
+          <span class="text-lg font-black text-[#e7c985]" data-usd="34">$34</span>
+          <button data-add-id="bundle-majlis" class="gold-grad px-4 py-2 rounded-xl text-xs font-black cursor-pointer">أضف للسلة</button>
+        </div>
+      </div>
+      <div class="bg-white rounded-3xl p-6 border-2 border-[#c99d48] flex flex-col justify-between card-hover">
+        <div>
+          <div class="text-xs font-black text-[#8a621c]">باقة العناية المتكاملة</div>
+          <h3 class="text-xl font-black text-[#123528] mt-1">إشراقة اللبان اليومية</h3>
+          <p class="text-xs text-[#3d5c4e] mt-2">كريم اللبان بالورد + تونر الخيار الطبيعي + فازلين اللبان العُماني.</p>
+        </div>
+        <div class="mt-6 flex items-center justify-between">
+          <span class="text-lg font-black text-[#123528]" data-usd="36">$36</span>
+          <button data-add-id="bundle-care" class="gold-grad px-4 py-2 rounded-xl text-xs font-black cursor-pointer">أضف للسلة</button>
+        </div>
+      </div>
+      <div class="bg-[#ece1cb] rounded-3xl p-6 border border-[#c99d48]/50 flex flex-col justify-between card-hover">
+        <div>
+          <div class="text-xs font-black text-[#8a621c]">باقة البداية والتجربة</div>
+          <h3 class="text-xl font-black text-[#123528] mt-1">اكتشف لبانيتنا</h3>
+          <p class="text-xs text-[#3d5c4e] mt-2">100 جم حوجري + 100 جم نجدي + تونر المر باللبان العُماني.</p>
+        </div>
+        <div class="mt-6 flex items-center justify-between">
+          <span class="text-lg font-black text-[#123528]" data-usd="24">$24</span>
+          <button data-add-id="bundle-starter" class="gold-grad px-4 py-2 rounded-xl text-xs font-black cursor-pointer">أضف للسلة</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skincare & Daily Routine -->
+  <section id="skincare" class="bg-white border-y border-[#c99d48]/25 py-14">
+    <div id="routine" class="max-w-7xl mx-auto px-4 grid lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-6 space-y-4">
+        <div class="text-xs font-black text-[#8a621c]">العناية بالبشرة</div>
+        <h2 class="text-2xl sm:text-3xl font-black text-[#123528]">تركيبات مستوحاة من اللبان العُماني</h2>
+        <p class="text-sm text-[#3d5c4e] leading-relaxed">
+          تجمع منتجات العناية في <strong>لبانيتنا</strong> بين القوام الخفيف والترطيب اليومي بوضوح تام في المكونات والأحجام، لتسهيل المقارنة مع المتاجر التقليدية.
+        </p>
+        <div class="grid sm:grid-cols-2 gap-3 text-xs">
+          <div class="bg-[#f8f3e8] rounded-2xl p-4 border border-[#c99d48]/35">
+            <div class="font-black text-[#123528]">تونر الورد والخيار</div>
+            <div class="text-[#3d5c4e] mt-1">انتعاش لطيف بعد الغسول وتهيئة البشرة.</div>
+          </div>
+          <div class="bg-[#f8f3e8] rounded-2xl p-4 border border-[#c99d48]/35">
+            <div class="font-black text-[#123528]">كريم وفازلين اللبان</div>
+            <div class="text-[#3d5c4e] mt-1">حماية من الجفاف وملمس مخملي متوازن.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 bg-[#f8f3e8] rounded-3xl p-6 border border-[#c99d48]/45">
+        <div class="text-xs font-black text-[#8a621c] mb-1">الروتين اليومي</div>
+        <h3 class="text-xl font-black text-[#123528] mb-4">جدول الاستخدام المقترح</h3>
+        <div class="space-y-3 text-xs">
+          <div class="flex items-start gap-3 bg-white rounded-2xl p-3.5 border border-[#c99d48]/25">
+            <span class="px-2.5 py-1 rounded-lg bg-[#123528] text-[#f4dca3] font-black shrink-0">صباحاً</span>
+            <div><strong class="text-[#123528]">نقاء وتهيئة:</strong> تحضير منقوع خفيف أو استخدام التونر ثم الكريم المرطب.</div>
+          </div>
+          <div class="flex items-start gap-3 bg-white rounded-2xl p-3.5 border border-[#c99d48]/25">
+            <span class="px-2.5 py-1 rounded-lg gold-grad font-black shrink-0">ظهراً</span>
+            <div><strong class="text-[#123528]">تعطير سريع:</strong> عيدان اللبان المعطرة للمكاتب والغرف المغلقة.</div>
+          </div>
+          <div class="flex items-start gap-3 bg-white rounded-2xl p-3.5 border border-[#c99d48]/25">
+            <span class="px-2.5 py-1 rounded-lg bg-[#0b2219] text-[#e7c985] font-black shrink-0">مساءً</span>
+            <div><strong class="text-[#123528]">راحة المجلس:</strong> تبخير فصوص اللبان الحوجري لاستقبال الضيوف.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Branches & Wholesale Calculator -->
+  <section id="branches" class="max-w-7xl mx-auto px-4 py-14 w-full grid lg:grid-cols-12 gap-8">
+    <div class="lg:col-span-5 space-y-4">
+      <div class="text-xs font-black text-[#8a621c]">الفروع والتوزيع</div>
+      <h2 class="text-2xl font-black text-[#123528]">نقاط الحضور والشحن</h2>
+      <div class="space-y-3 text-xs">
+        <div class="bg-white rounded-2xl p-4 border border-[#c99d48]/40">
+          <div class="font-black text-[#123528]">فرع صلالة — سوق الحافة</div>
+          <div class="text-[#3d5c4e] mt-1">تجهيز عينات الفرز والشحن المباشر لدول الخليج.</div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-[#c99d48]/40">
+          <div class="font-black text-[#123528]">نقطة التوزيع والتنسيق — اليمن والخليج</div>
+          <div class="text-[#3d5c4e] mt-1">تنسيق طلبات الجملة والتعاقد مع المتاجر والمسوقين.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="wholesale" class="lg:col-span-7 bg-[#123528] text-white rounded-3xl p-6 sm:p-8 border border-[#e7c985]/50 shadow-xl">
+      <div class="text-xs font-black text-[#e7c985]">بوابة التجار والموزعين</div>
+      <h2 class="text-2xl font-black mt-1">حاسبة الجملة وطلب التعاقد</h2>
+      <p class="text-xs text-[#e6dcc6] mt-1 mb-5">احسب تكلفة الكراتين (12 عبوة للكرتون) وأرسل الطلب مباشرة عبر واتساب.</p>
+
+      <div class="grid sm:grid-cols-3 gap-3 text-xs">
+        <div>
+          <label class="block font-bold text-[#f4dca3] mb-1">الصنف</label>
+          <select id="ws-product" class="w-full bg-[#f8f3e8] text-[#123528] rounded-xl px-3 py-2.5 font-bold outline-none"></select>
+        </div>
+        <div>
+          <label class="block font-bold text-[#f4dca3] mb-1">عدد الكراتين</label>
+          <input id="ws-boxes" type="number" min="1" value="3" class="w-full bg-[#f8f3e8] text-[#123528] rounded-xl px-3 py-2.5 font-black outline-none" />
+        </div>
+        <div>
+          <label class="block font-bold text-[#f4dca3] mb-1">المدينة / الدولة</label>
+          <input id="ws-city" type="text" placeholder="مسقط / الرياض / دبي" class="w-full bg-[#f8f3e8] text-[#123528] rounded-xl px-3 py-2.5 font-bold outline-none" />
+        </div>
+      </div>
+
+      <div class="mt-5 bg-white/10 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4 border border-[#e7c985]/30">
+        <div>
+          <div class="text-[11px] text-[#e6dcc6]">الإجمالي التقديري للجملة</div>
+          <div id="ws-total" class="text-2xl font-black text-[#e7c985]">$0</div>
+        </div>
+        <button id="ws-send" class="gold-grad px-5 py-3 rounded-2xl text-xs font-black cursor-pointer">
+          إرسال طلب الجملة عبر واتساب
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#0b2219] text-[#e6dcc6] py-8 px-4 mt-auto border-t border-[#c99d48]/30">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4 text-xs">
+      <div>
+        <div class="font-black text-[#f4dca3] text-sm">لبانيتنا | LOBANETA</div>
+        <div class="text-[#c6b99c]">عرض تجاري مقارن لمحلات الحوجري للبان الذكر الحوجري</div>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href="#shop" class="hover:text-[#f4dca3]">المتجر</a>
+        <a href="#grades" class="hover:text-[#f4dca3]">الدرجات</a>
+        <a href="#bundles" class="hover:text-[#f4dca3]">الباقات</a>
+        <a href="#wholesale" class="hover:text-[#f4dca3]">الجملة</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden bg-black/55 justify-end">
+    <div class="w-full max-w-md bg-[#f8f3e8] h-full flex flex-col shadow-2xl border-r-2 border-[#c99d48]">
+      <div class="bg-[#123528] text-white px-5 py-4 flex items-center justify-between">
+        <div class="font-black text-[#f4dca3]">سلة لبانيتنا</div>
+        <button id="close-cart-btn" class="w-8 h-8 rounded-full bg-white/10 font-bold cursor-pointer">✕</button>
+      </div>
+      <div id="cart-items" class="p-5 space-y-3 overflow-y-auto flex-1 text-xs"></div>
+      <div class="p-5 bg-white border-t border-[#c99d48]/40 space-y-3">
+        <div class="flex items-center justify-between text-sm font-black text-[#123528]">
+          <span>الإجمالي</span>
+          <span id="cart-total">$0</span>
+        </div>
+        <button id="checkout-wa" class="w-full gold-grad py-3 rounded-2xl text-sm font-black cursor-pointer">
+          إتمام الطلب عبر واتساب
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WA_PHONE = ["967", "737", "219", "181"].join("");
+    const RATES = {
+      USD: { symbol: "$", rate: 1, label: "USD" },
+      OMR: { symbol: "ر.ع ", rate: 0.385, label: "OMR" },
+      SAR: { symbol: "ر.س ", rate: 3.75, label: "SAR" },
+      AED: { symbol: "د.إ ", rate: 3.67, label: "AED" }
+    };
+
+    const CATALOG = [
+      { id: "hojri-green", cat: "resin", tag: "الأكثر طلباً", name: "لبان حوجري أخضر ملكي (250 جم)", desc: "فصوص مختارة بنقاء عالٍ للنقع اليومي والإهداء.", retailUsd: 22, boxUsd: 210 },
+      { id: "najdi-pure", cat: "resin", tag: "توازن ممتاز", name: "لبان نجدي صافي (250 جم)", desc: "مناسب للاستخدام المنزلي والمضغ الخفيف.", retailUsd: 15, boxUsd: 145 },
+      { id: "incense-sticks", cat: "incense", tag: "10 روائح", name: "عيدان اللبان المعطرة الفاخرة", desc: "تعطير سريع للمجالس والمكاتب برائحة أصيلة.", retailUsd: 12, boxUsd: 110 },
+      { id: "rose-cream", cat: "skincare", tag: "عناية", name: "كريم اللبان بالورد الطبيعي", desc: "ترطيب يومي متوازن بقوام لطيف.", retailUsd: 18, boxUsd: 168 },
+      { id: "cucumber-toner", cat: "skincare", tag: "انتعاش", name: "تونر اللبان بالخيار الطبيعي", desc: "لمسة منعشة ضمن روتين العناية اليومي.", retailUsd: 14, boxUsd: 130 },
+      { id: "myrrh-toner", cat: "skincare", tag: "مر + لبان", name: "تونر المر باللبان العماني", desc: "تركيبة متكاملة للمساء.", retailUsd: 15, boxUsd: 138 },
+      { id: "bundle-majlis", cat: "bundles", tag: "باقة", name: "مجلس الحوجري الفاخر", desc: "حوجري أخضر + عيدان اللبان + علبة ضيافة.", retailUsd: 34, boxUsd: 320 },
+      { id: "bundle-care", cat: "bundles", tag: "باقة", name: "إشراقة اللبان اليومية", desc: "كريم + تونر + فازلين اللبان العُماني.", retailUsd: 36, boxUsd: 340 },
+      { id: "bundle-starter", cat: "bundles", tag: "باقة", name: "اكتشف لبانيتنا", desc: "حوجري + نجدي + تونر المر.", retailUsd: 24, boxUsd: 225 }
+    ];
+
+    let currency = "USD";
+    let activeFilter = "all";
+    let cart = [];
+
+    function fmt(usd) {
+      const cfg = RATES[currency] || RATES.USD;
+      const val = (usd * cfg.rate).toFixed(currency === "USD" ? 0 : 2);
+      return cfg.symbol + val;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("products-grid");
+      const list = activeFilter === "all" ? CATALOG : CATALOG.filter((p) => p.cat === activeFilter);
+      grid.innerHTML = list.map((p) => `
+        <article class="bg-white rounded-3xl p-5 border border-[#c99d48]/40 flex flex-col justify-between card-hover">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-[11px] font-black px-2.5 py-1 rounded-full bg-[#ece1cb] text-[#123528]">${p.tag}</span>
+              <span class="text-[11px] font-bold text-[#8a621c]">جملة: ${fmt(p.boxUsd)}</span>
+            </div>
+            <h3 class="text-lg font-black text-[#123528]">${p.name}</h3>
+            <p class="text-xs text-[#3d5c4e] mt-1.5 leading-relaxed">${p.desc}</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-[#c99d48]/20 flex items-center justify-between">
+            <div class="text-lg font-black text-[#123528]">${fmt(p.retailUsd)}</div>
+            <button data-add-id="${p.id}" class="gold-grad px-4 py-2 rounded-xl text-xs font-black cursor-pointer">أضف للسلة</button>
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll("[data-add-id]").forEach((btn) => {
+        btn.addEventListener("click", () => addToCart(btn.dataset.addId));
+      });
+    }
+
+    function addToCart(id) {
+      const item = CATALOG.find((p) => p.id === id);
+      if (!item) return;
+      const existing = cart.find((c) => c.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: item.id, name: item.name, priceUsd: item.retailUsd, qty: 1 });
+      renderCart();
+      document.getElementById("hero-status").textContent = "تمت إضافة «" + item.name + "» إلى السلة.";
+    }
+
+    function renderCart() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const totalUsd = cart.reduce((s, i) => s + i.priceUsd * i.qty, 0);
+      document.getElementById("cart-count").textContent = String(count);
+      document.getElementById("cart-total").textContent = fmt(totalUsd);
+      const box = document.getElementById("cart-items");
+      if (!cart.length) {
+        box.innerHTML = '<div class="text-center text-[#3d5c4e] py-10 font-bold">السلة فارغة حالياً.</div>';
+        return;
+      }
+      box.innerHTML = cart.map((item, idx) => `
+        <div class="bg-white rounded-2xl p-3.5 border border-[#c99d48]/35 flex items-center justify-between gap-2">
+          <div>
+            <div class="font-black text-[#123528]">${item.name}</div>
+            <div class="text-[11px] text-[#3d5c4e]">${fmt(item.priceUsd)} × ${item.qty}</div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button data-idx="${idx}" data-d="-1" class="cart-step w-7 h-7 rounded-lg bg-[#ece1cb] font-black cursor-pointer">-</button>
+            <button data-idx="${idx}" data-d="1" class="cart-step w-7 h-7 rounded-lg bg-[#ece1cb] font-black cursor-pointer">+</button>
+          </div>
+        </div>
+      `).join("");
+      box.querySelectorAll(".cart-step").forEach((b) => {
+        b.addEventListener("click", () => {
+          const i = Number(b.dataset.idx);
+          const d = Number(b.dataset.d);
+          cart[i].qty += d;
+          if (cart[i].qty <= 0) cart.splice(i, 1);
+          renderCart();
+        });
+      });
+    }
+
+    function updateWholesale() {
+      const sel = document.getElementById("ws-product");
+      const boxes = Math.max(1, Number(document.getElementById("ws-boxes").value) || 1);
+      const prod = CATALOG.find((p) => p.id === sel.value) || CATALOG[0];
+      document.getElementById("ws-total").textContent = fmt(prod.boxUsd * boxes);
+    }
+
+    function openWA(text) {
+      window.open("https://wa.me/" + WA_PHONE + "?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const wsSel = document.getElementById("ws-product");
+      wsSel.innerHTML = CATALOG.map((p) => `<option value="${p.id}">${p.name} — كرتون ${fmt(p.boxUsd)}</option>`).join("");
+
+      renderProducts();
+      renderCart();
+      updateWholesale();
+
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeFilter = btn.dataset.filter;
+          renderProducts();
+        });
+      });
+
+      document.querySelectorAll("[data-add-id]").forEach((btn) => {
+        btn.addEventListener("click", () => addToCart(btn.dataset.addId));
+      });
+
+      document.getElementById("currency-select").addEventListener("change", (e) => {
+        currency = e.target.value;
+        document.querySelectorAll("[data-usd]").forEach((el) => {
+          el.textContent = fmt(Number(el.dataset.usd));
+        });
+        renderProducts();
+        renderCart();
+        updateWholesale();
+      });
+
+      document.getElementById("ws-product").addEventListener("change", updateWholesale);
+      document.getElementById("ws-boxes").addEventListener("input", updateWholesale);
+
+      document.getElementById("ws-send").addEventListener("click", () => {
+        const prod = CATALOG.find((p) => p.id === wsSel.value) || CATALOG[0];
+        const boxes = Math.max(1, Number(document.getElementById("ws-boxes").value) || 1);
+        const city = document.getElementById("ws-city").value.trim() || "غير محددة";
+        openWA(`طلب جملة — لبانيتنا (LOBANETA)\nالصنف: ${prod.name}\nالكراتين: ${boxes}\nالمدينة: ${city}\nالإجمالي التقديري: ${fmt(prod.boxUsd * boxes)}`);
+      });
+
+      const drawer = document.getElementById("cart-drawer");
+      document.getElementById("open-cart-btn").addEventListener("click", () => {
+        drawer.classList.remove("hidden");
+        drawer.classList.add("flex");
+      });
+      document.getElementById("close-cart-btn").addEventListener("click", () => {
+        drawer.classList.add("hidden");
+        drawer.classList.remove("flex");
+      });
+
+      document.getElementById("checkout-wa").addEventListener("click", () => {
+        if (!cart.length) return;
+        const lines = cart.map((i) => `- ${i.name} × ${i.qty} (${fmt(i.priceUsd * i.qty)})`).join("\n");
+        const total = fmt(cart.reduce((s, i) => s + i.priceUsd * i.qty, 0));
+        openWA(`طلب تجزئة — لبانيتنا (LOBANETA)\n${lines}\nالإجمالي: ${total}`);
+      });
+    });
+  </script>
+</body>
+</html>
