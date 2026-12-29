@@ -724,29 +724,34 @@
     function renderExtraGallery() {
       const grid = document.getElementById("gallery-grid");
       if (!grid) return;
-      grid.innerHTML = EXTRA_GALLERY.map((file, idx) => `
+      grid.innerHTML = EXTRA_GALLERY.map((file, idx) => {
+        const code = `LBN-${String(idx + 11).padStart(2, "0")}`;
+        return `
         <div class="bg-white rounded-2xl p-2.5 border border-[#c69436]/30 card-hover flex flex-col justify-between">
           <div class="relative aspect-square rounded-xl overflow-hidden bg-[#efe4d0] mb-2.5">
             <img
               src="${IMAGE_BASE + encodeURIComponent(file)}"
-              alt="منتج لبانيتنا ${idx + 1}"
+              alt="منتج لبانيتنا ${code}"
               loading="lazy"
               class="w-full h-full object-cover"
               onerror="this.style.display='none';"
             />
+            <span class="absolute top-2 right-2 bg-[#143d2d]/90 text-[#f4dca3] text-[10px] font-black px-2 py-0.5 rounded-lg">${code}</span>
           </div>
           <div class="flex items-center justify-between gap-2 px-1">
-            <span class="text-[11px] font-bold text-[#3d5c4e] truncate">${file.replace(".jpg", "")}</span>
-            <button data-ask-file="${file}" class="ask-file-btn gold-grad px-2.5 py-1 rounded-lg text-[10px] font-black cursor-pointer shrink-0">
+            <span class="text-[11px] font-bold text-[#3d5c4e] truncate">كود: ${code}</span>
+            <button data-ask-file="${file}" data-ask-code="${code}" class="ask-file-btn gold-grad px-2.5 py-1 rounded-lg text-[10px] font-black cursor-pointer shrink-0">
               استفسار
             </button>
           </div>
         </div>
-      `).join("");
+      `;
+      }).join("");
 
       grid.querySelectorAll(".ask-file-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
-          openWA(`السلام عليكم، أرغب بالاستفسار عن سعر وتفاصيل المنتج الظاهر في الصورة: ${btn.dataset.askFile}`);
+          const imgUrl = new URL(IMAGE_BASE + encodeURIComponent(btn.dataset.askFile), window.location.href).href;
+          openWA(`السلام عليكم، أرغب بالاستفسار عن سعر وتفاصيل المنتج:\nكود المنتج: ${btn.dataset.askCode}\nرابط الصورة: ${imgUrl}`);
         });
       });
     }
