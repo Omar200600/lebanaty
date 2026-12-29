@@ -271,6 +271,18 @@
         </div>
         <div class="bg-white rounded-3xl p-5 border border-[#c99d48]/45 card-hover">
           <div class="text-xs font-black text-[#8a621c]">للتعطير والمجالس</div>
+          <h3 class="text-lg font-black text-[#123528] mt-1">لبان بخور ومطيبات</h3>
+          <p class="text-xs text-[#3d5c4e] mt-2 leading-relaxed">رائحة عطرية ثابتة مناسبة للمجالس والمكاتب واستقبال الضيوف.</p>
+        </div>
+        <div class="bg-white rounded-3xl p-5 border border-[#c99d48]/45 card-hover">
+          <div class="text-xs font-black text-[#8a621c]">للتجار والجملة</div>
+          <h3 class="text-lg font-black text-[#123528] mt-1">درجات التوزيع بالكراتين</h3>
+          <p class="text-xs text-[#3d5c4e] mt-2 leading-relaxed">تعبئة مرنة للمتاجر والمسوقين بأسعار واضحة حسب الكمية.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Bundles Section (Categorized Packs) -->
   <section id="bundles" class="max-w-7xl mx-auto px-4 py-14 w-full">
     <div class="flex flex-wrap items-center justify-between gap-3 mb-7">
@@ -283,20 +295,8 @@
     <div id="bundles-grid" class="grid md:grid-cols-2 xl:grid-cols-4 gap-5"></div>
   </section>
 
-  <!-- Bundles Section -->
-  <section id="bundles" class="max-w-7xl mx-auto px-4 py-14 w-full">
-    <div class="flex flex-wrap items-center justify-between gap-3 mb-7">
-      <div>
-        <div class="text-xs font-black text-[#8a621c]">توفير ذكي</div>
-        <h2 class="text-2xl sm:text-3xl font-black text-[#123528]">الباقات الجاهزة للضيافة والإهداء</h2>
-      </div>
-      <a href="#wholesale" class="text-xs font-black text-[#123528] underline">اطلب باقات مخصصة للشركات</a>
-    </div>
-    <div class="grid md:grid-cols-3 gap-5">
-      <div class="emerald-grad text-white rounded-3xl p-6 border border-[#e7c985]/50 flex flex-col justify-between">
-        <div>
-          <div class="text-xs font-black text-[#e7c985]">باقة الضيافة الخليجية</div>
-          <h3 class="text-xl font-black mt-1">مجلس الحوجري الفاخر</h3>
+  <!-- Featured Bundles Section -->
+  <section id="featured-bundles" class="max-w-7xl mx-auto px-4 pb-14 w-full">
           <p class="text-xs text-[#e6dcc6] mt-2">250 جم حوجري أخضر + عيدان اللبان 10 روائح + علبة إهداء فاخرة.</p>
         </div>
         <div class="mt-6 flex items-center justify-between">
@@ -437,11 +437,11 @@
   </footer>
 
   <!-- Cart Drawer -->
-  <div id="cart-drawer" class="fixed inset-0 z-50 hidden bg-black/55 justify-end">
-    <div class="w-full max-w-md bg-[#f8f3e8] h-full flex flex-col shadow-2xl border-r-2 border-[#c99d48]">
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden bg-black/55 justify-end" onclick="if(event.target === this) window.closeCartDrawer();">
+    <div class="w-full max-w-md bg-[#f8f3e8] h-full flex flex-col shadow-2xl border-r-2 border-[#c99d48]" onclick="event.stopPropagation();">
       <div class="bg-[#123528] text-white px-5 py-4 flex items-center justify-between">
         <div class="font-black text-[#f4dca3]">سلة لبانيتنا</div>
-        <button id="close-cart-btn" class="w-8 h-8 rounded-full bg-white/10 font-bold cursor-pointer">✕</button>
+        <button id="close-cart-btn" type="button" onclick="window.closeCartDrawer();" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 font-bold cursor-pointer flex items-center justify-center text-white">✕</button>
       </div>
       <div id="cart-items" class="p-5 space-y-3 overflow-y-auto flex-1 text-xs"></div>
       <div class="p-5 bg-white border-t border-[#c99d48]/40 space-y-3">
@@ -449,8 +449,11 @@
           <span>الإجمالي</span>
           <span id="cart-total">$0</span>
         </div>
-        <button id="checkout-wa" class="w-full gold-grad py-3 rounded-2xl text-sm font-black cursor-pointer">
+        <a id="checkout-wa" href="https://wa.me/967737219181" target="_blank" rel="noopener noreferrer" onclick="return window.sendCartToWhatsApp(event);" class="block text-center w-full gold-grad py-3 rounded-2xl text-sm font-black cursor-pointer">
           إتمام الطلب عبر واتساب
+        </a>
+        <button type="button" onclick="window.closeCartDrawer();" class="w-full py-2.5 rounded-xl border border-[#123528]/25 text-xs font-bold text-[#123528] hover:bg-[#ece1cb] cursor-pointer">
+          متابعة التسوق (إغلاق السلة)
         </button>
       </div>
     </div>
@@ -843,8 +846,34 @@
     }
 
     function openWA(text) {
-      window.open("https://wa.me/" + WA_PHONE + "?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
+      const url = "https://wa.me/" + WA_PHONE + "?text=" + encodeURIComponent(text);
+      const win = window.open(url, "_blank", "noopener,noreferrer");
+      if (!win || win.closed || typeof win.closed === "undefined") {
+        window.location.href = url;
+      }
     }
+
+    window.closeCartDrawer = function () {
+      const drawer = document.getElementById("cart-drawer");
+      if (!drawer) return;
+      drawer.classList.add("hidden");
+      drawer.classList.remove("flex");
+    };
+
+    window.sendCartToWhatsApp = function (event) {
+      if (!cart.length) {
+        if (event) event.preventDefault();
+        window.closeCartDrawer();
+        return false;
+      }
+      const lines = cart.map((i) => `- ${i.name} × ${i.qty} (${fmt(i.priceUsd * i.qty)})`).join("\n");
+      const total = fmt(cart.reduce((s, i) => s + i.priceUsd * i.qty, 0));
+      const url = "https://wa.me/" + WA_PHONE + "?text=" + encodeURIComponent(`طلب تجزئة — لبانيتنا (LOBANETA)\n${lines}\nالإجمالي: ${total}`);
+      const link = document.getElementById("checkout-wa");
+      if (link) link.href = url;
+      window.closeCartDrawer();
+      return true;
+    };
 
     document.addEventListener("DOMContentLoaded", () => {
       const wsSel = document.getElementById("ws-product");
@@ -895,16 +924,8 @@
         drawer.classList.remove("hidden");
         drawer.classList.add("flex");
       });
-      document.getElementById("close-cart-btn").addEventListener("click", () => {
-        drawer.classList.add("hidden");
-        drawer.classList.remove("flex");
-      });
-
-      document.getElementById("checkout-wa").addEventListener("click", () => {
-        if (!cart.length) return;
-        const lines = cart.map((i) => `- ${i.name} × ${i.qty} (${fmt(i.priceUsd * i.qty)})`).join("\n");
-        const total = fmt(cart.reduce((s, i) => s + i.priceUsd * i.qty, 0));
-        openWA(`طلب تجزئة — لبانيتنا (LOBANETA)\n${lines}\nالإجمالي: ${total}`);
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !drawer.classList.contains("hidden")) window.closeCartDrawer();
       });
     });
   </script>
