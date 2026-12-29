@@ -10,28 +10,37 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --emerald: #123528;
-      --emerald-soft: #1d4e3b;
-      --cream: #f8f3e8;
-      --sand: #ece1cb;
-      --gold: #c99d48;
-      --gold-light: #e7c985;
-      --ink: #12261e;
+      --emerald: #143d2d;
+      --emerald-soft: #215c45;
+      --cream: #faf6ee;
+      --sand: #efe4d0;
+      --gold: #c69436;
+      --gold-light: #e8c781;
+      --rose-accent: #c94b78;
+      --papaya-accent: #d96b27;
+      --obsidian: #151716;
+      --ink: #13281f;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: "Cairo", sans-serif;
-      background: var(--cream);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(201, 75, 120, 0.06), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(217, 107, 39, 0.08), transparent 38%),
+        var(--cream);
       color: var(--ink);
     }
     .gold-grad {
-      background: linear-gradient(135deg, #ebd092 0%, #c99d48 55%, #9f7527 100%);
-      color: #123528;
+      background: linear-gradient(135deg, #efd394 0%, #c69436 55%, #9a6c1b 100%);
+      color: #13281f;
     }
     .emerald-grad {
-      background: radial-gradient(circle at top right, #235c46 0%, #123528 65%, #0b2219 100%);
+      background: radial-gradient(circle at top right, #236148 0%, #143d2d 62%, #0c241b 100%);
+    }
+    .obsidian-grad {
+      background: linear-gradient(145deg, #252927 0%, #151716 65%, #0c0d0c 100%);
     }
     .nav-pill {
       padding: 7px 12px;
@@ -39,22 +48,50 @@
       font-size: 12px;
       font-weight: 800;
       white-space: nowrap;
-      border: 1px solid rgba(201, 157, 72, 0.35);
+      border: 1px solid rgba(198, 148, 54, 0.35);
       background: #fff;
-      color: #123528;
+      color: #143d2d;
       transition: all 0.15s ease;
     }
     .nav-pill:hover, .nav-pill.active {
-      background: #123528;
+      background: #143d2d;
       color: #f4dca3;
-      border-color: #123528;
+      border-color: #143d2d;
     }
     .card-hover {
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     .card-hover:hover {
       transform: translateY(-4px);
-      box-shadow: 0 18px 36px rgba(18, 53, 40, 0.12);
+      box-shadow: 0 20px 38px rgba(20, 61, 45, 0.14);
+    }
+    .product-art {
+      position: relative;
+      height: 175px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(198, 148, 54, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .product-art img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .product-art-fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      text-align: center;
     }
   </style>
 </head>
@@ -146,29 +183,36 @@
       <div class="md:col-span-5">
         <div class="bg-[#f8f3e8] text-[#123528] rounded-3xl p-6 border-2 border-[#e7c985] shadow-2xl space-y-4">
           <div class="flex items-center justify-between border-b border-[#c99d48]/30 pb-3">
-            <span class="text-xs font-black text-[#8a621c]">ميزة التفوق في لبانيتنا</span>
-            <span class="text-xs font-extrabold bg-[#123528] text-[#f4dca3] px-2.5 py-0.5 rounded-full">شفافية كاملة</span>
+            <span class="text-xs font-black text-[#8a621c]">لوحة ألوان مستوحاة من العبوات</span>
+            <span class="text-xs font-extrabold bg-[#123528] text-[#f4dca3] px-2.5 py-0.5 rounded-full">9 منتجات</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="h-7 flex-1 rounded-xl bg-[#143d2d] border border-black/10" title="أخضر حوجري"></span>
+            <span class="h-7 flex-1 rounded-xl bg-[#c94b78] border border-black/10" title="وردي التونر والكريم"></span>
+            <span class="h-7 flex-1 rounded-xl bg-[#d96b27] border border-black/10" title="برتقالي البابايا والمر"></span>
+            <span class="h-7 flex-1 rounded-xl bg-[#151716] border border-black/10" title="أسود السنفرة"></span>
+            <span class="h-7 flex-1 rounded-xl bg-[#c69436] border border-black/10" title="ذهبي اللبان"></span>
           </div>
           <div class="grid grid-cols-2 gap-3 text-xs">
             <div class="bg-[#ece1cb] rounded-2xl p-3.5">
-              <div class="font-black text-base text-[#123528]">4 درجات</div>
-              <div class="text-[#3d5c4e] font-semibold mt-0.5">حوجري، نجدي، شزري، شعبي</div>
+              <div class="font-black text-base text-[#123528]">3 أنواع تونر</div>
+              <div class="text-[#3d5c4e] font-semibold mt-0.5">خيار، ورد، مرّ عُماني</div>
             </div>
             <div class="bg-[#ece1cb] rounded-2xl p-3.5">
-              <div class="font-black text-base text-[#123528]">تجزئة + جملة</div>
-              <div class="text-[#3d5c4e] font-semibold mt-0.5">خصم كراتين 12 عبوة</div>
+              <div class="font-black text-base text-[#123528]">لوشن + كريم</div>
+              <div class="text-[#3d5c4e] font-semibold mt-0.5">أعشاب، بابايا، ورد</div>
             </div>
             <div class="bg-[#ece1cb] rounded-2xl p-3.5">
-              <div class="font-black text-base text-[#123528]">روتين يومي</div>
-              <div class="text-[#3d5c4e] font-semibold mt-0.5">منقوع، بخور، عناية، هدايا</div>
+              <div class="font-black text-base text-[#123528]">سنفرة + فازلين</div>
+              <div class="text-[#3d5c4e] font-semibold mt-0.5">تقشير وتغذية مركّزة</div>
             </div>
             <div class="bg-[#ece1cb] rounded-2xl p-3.5">
-              <div class="font-black text-base text-[#123528]">طلب فوري</div>
-              <div class="text-[#3d5c4e] font-semibold mt-0.5">سلة ذكية + واتساب</div>
+              <div class="font-black text-base text-[#123528]">عيدان اللبان</div>
+              <div class="text-[#3d5c4e] font-semibold mt-0.5">10 روائح للمجالس</div>
             </div>
           </div>
           <div id="hero-status" class="text-[11px] font-bold text-[#3d5c4e] bg-white rounded-xl px-3 py-2 border border-[#c99d48]/30">
-            جاهز للمقارنة والعرض أمام العميل • اختر أي قسم للبدء.
+            تمت إضافة صور المنتجات الـ 9 وتقسيمها إلى باقات جاهزة للطلب الفوري.
           </div>
         </div>
       </div>
@@ -180,18 +224,30 @@
     <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
       <div>
         <div class="text-xs font-black text-[#8a621c]">المتجر المتكامل</div>
-        <h2 class="text-2xl sm:text-3xl font-black text-[#123528]">منتجات لبانيتنا المختارة</h2>
+        <h2 class="text-2xl sm:text-3xl font-black text-[#123528]">منتجات لبانيتنا بالصور والأسعار</h2>
       </div>
       <div id="filter-bar" class="flex flex-wrap gap-2">
-        <button data-filter="all" class="filter-btn nav-pill active cursor-pointer">الكل</button>
-        <button data-filter="resin" class="filter-btn nav-pill cursor-pointer">لبان للشرب والمضغ</button>
-        <button data-filter="incense" class="filter-btn nav-pill cursor-pointer">البخور والعيدان</button>
-        <button data-filter="skincare" class="filter-btn nav-pill cursor-pointer">العناية بالبشرة</button>
-        <button data-filter="bundles" class="filter-btn nav-pill cursor-pointer">الباقات</button>
+        <button data-filter="all" class="filter-btn nav-pill active cursor-pointer">الكل (9)</button>
+        <button data-filter="toner" class="filter-btn nav-pill cursor-pointer">التونر</button>
+        <button data-filter="lotion" class="filter-btn nav-pill cursor-pointer">اللوشن</button>
+        <button data-filter="care" class="filter-btn nav-pill cursor-pointer">الكريم والسنفرة والفازلين</button>
+        <button data-filter="incense" class="filter-btn nav-pill cursor-pointer">التعطير المنزلي</button>
       </div>
     </div>
 
     <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </section>
+
+  <!-- Full Gallery Section for All Remaining Uploaded Images -->
+  <section id="gallery" class="max-w-7xl mx-auto px-4 pb-14 w-full">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
+      <div>
+        <div class="text-xs font-black text-[#8a621c]">معرض الكتالوج الكامل</div>
+        <h2 class="text-2xl sm:text-3xl font-black text-[#123528]">صور ومنتجات إضافية من لبانيتنا (21 صورة)</h2>
+        <p class="text-sm text-[#3d5c4e] mt-1">جميع الصور الإضافية التي تم رفعها إلى GitHub مع إمكانية الطلب المباشر عبر واتساب.</p>
+      </div>
+    </div>
+    <div id="gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
   </section>
 
   <!-- Grades Guide (Inspired by clear grading comparison without medical claims) -->
@@ -215,16 +271,16 @@
         </div>
         <div class="bg-white rounded-3xl p-5 border border-[#c99d48]/45 card-hover">
           <div class="text-xs font-black text-[#8a621c]">للتعطير والمجالس</div>
-          <h3 class="text-lg font-black text-[#123528] mt-1">شزري عطري</h3>
-          <p class="text-xs text-[#3d5c4e] mt-2 leading-relaxed">فصوص غنية بالزيوت العطرية تمنح فوحاناً واضحاً عند التبخير في المجالس.</p>
-        </div>
-        <div class="bg-white rounded-3xl p-5 border border-[#c99d48]/45 card-hover">
-          <div class="text-xs font-black text-[#8a621c]">اقتصادي للتجار</div>
-          <h3 class="text-lg font-black text-[#123528] mt-1">شعبي / جملة</h3>
-          <p class="text-xs text-[#3d5c4e] mt-2 leading-relaxed">خيار عملي للمحلات والموزعين والخلطات اليومية بكلفة مدروسة.</p>
-        </div>
+  <!-- Bundles Section (Categorized Packs) -->
+  <section id="bundles" class="max-w-7xl mx-auto px-4 py-14 w-full">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-7">
+      <div>
+        <div class="text-xs font-black text-[#8a621c]">تقسيم الباقات الذكي</div>
+        <h2 class="text-2xl sm:text-3xl font-black text-[#123528]">باقات لبانيتنا الجاهزة</h2>
       </div>
+      <a href="#wholesale" class="text-xs font-black text-[#123528] underline">اطلب باقات مخصصة للجملة</a>
     </div>
+    <div id="bundles-grid" class="grid md:grid-cols-2 xl:grid-cols-4 gap-5"></div>
   </section>
 
   <!-- Bundles Section -->
@@ -402,6 +458,7 @@
 
   <script>
     const WA_PHONE = ["967", "737", "219", "181"].join("");
+    const IMAGE_BASE = "assets/products/";
     const RATES = {
       USD: { symbol: "$", rate: 1, label: "USD" },
       OMR: { symbol: "ر.ع ", rate: 0.385, label: "OMR" },
@@ -410,20 +467,212 @@
     };
 
     const CATALOG = [
-      { id: "hojri-green", cat: "resin", tag: "الأكثر طلباً", name: "لبان حوجري أخضر ملكي (250 جم)", desc: "فصوص مختارة بنقاء عالٍ للنقع اليومي والإهداء.", retailUsd: 22, boxUsd: 210 },
-      { id: "najdi-pure", cat: "resin", tag: "توازن ممتاز", name: "لبان نجدي صافي (250 جم)", desc: "مناسب للاستخدام المنزلي والمضغ الخفيف.", retailUsd: 15, boxUsd: 145 },
-      { id: "incense-sticks", cat: "incense", tag: "10 روائح", name: "عيدان اللبان المعطرة الفاخرة", desc: "تعطير سريع للمجالس والمكاتب برائحة أصيلة.", retailUsd: 12, boxUsd: 110 },
-      { id: "rose-cream", cat: "skincare", tag: "عناية", name: "كريم اللبان بالورد الطبيعي", desc: "ترطيب يومي متوازن بقوام لطيف.", retailUsd: 18, boxUsd: 168 },
-      { id: "cucumber-toner", cat: "skincare", tag: "انتعاش", name: "تونر اللبان بالخيار الطبيعي", desc: "لمسة منعشة ضمن روتين العناية اليومي.", retailUsd: 14, boxUsd: 130 },
-      { id: "myrrh-toner", cat: "skincare", tag: "مر + لبان", name: "تونر المر باللبان العماني", desc: "تركيبة متكاملة للمساء.", retailUsd: 15, boxUsd: 138 },
-      { id: "bundle-majlis", cat: "bundles", tag: "باقة", name: "مجلس الحوجري الفاخر", desc: "حوجري أخضر + عيدان اللبان + علبة ضيافة.", retailUsd: 34, boxUsd: 320 },
-      { id: "bundle-care", cat: "bundles", tag: "باقة", name: "إشراقة اللبان اليومية", desc: "كريم + تونر + فازلين اللبان العُماني.", retailUsd: 36, boxUsd: 340 },
-      { id: "bundle-starter", cat: "bundles", tag: "باقة", name: "اكتشف لبانيتنا", desc: "حوجري + نجدي + تونر المر.", retailUsd: 24, boxUsd: 225 }
+      {
+        id: "incense-sticks",
+        cat: "incense",
+        file: "IMG-20261224-WA0004.jpg",
+        tag: "10 روائح",
+        badge: "🕯️",
+        bg: "linear-gradient(135deg, #f3e2be 0%, #c69436 100%)",
+        fg: "#143d2d",
+        name: "عيدان اللبان المعطرة الفاخرة",
+        desc: "تجربة عطرية راقية تدوم طويلاً للمنازل والمكاتب والمجالس.",
+        retailUsd: 12,
+        boxUsd: 112
+      },
+      {
+        id: "cucumber-toner",
+        cat: "toner",
+        file: "IMG-20261224-WA0005.jpg",
+        tag: "انتعاش الخيار",
+        badge: "🥒",
+        bg: "linear-gradient(135deg, #dff3e6 0%, #2d7a58 100%)",
+        fg: "#ffffff",
+        name: "تونر اللبان بالخيار الطبيعي",
+        desc: "عناية يومية بلمسة الخيار لتهدئة البشرة وإنعاشها.",
+        retailUsd: 14,
+        boxUsd: 132
+      },
+      {
+        id: "rose-toner",
+        cat: "toner",
+        file: "IMG-20261224-WA0007.jpg",
+        tag: "لمسة الورد",
+        badge: "🌹",
+        bg: "linear-gradient(135deg, #fbe0ea 0%, #c94b78 100%)",
+        fg: "#ffffff",
+        name: "تونر الورد باللبان العُماني",
+        desc: "عناية يومية بلمسة الورد الطبيعي لإشراقة ناعمة.",
+        retailUsd: 15,
+        boxUsd: 140
+      },
+      {
+        id: "omani-toner",
+        cat: "toner",
+        file: "IMG-20261224-WA0008.jpg",
+        tag: "نقاء عُماني",
+        badge: "💧",
+        bg: "linear-gradient(135deg, #eef2e9 0%, #4b735d 100%)",
+        fg: "#ffffff",
+        name: "تونر اللبان العُماني",
+        desc: "لمسة عناية يومية لتجديد نضارة البشرة ضمن الروتين.",
+        retailUsd: 14,
+        boxUsd: 130
+      },
+      {
+        id: "herbs-lotion",
+        cat: "lotion",
+        file: "IMG-20261224-WA0011.jpg",
+        tag: "أعشاب طبيعية",
+        badge: "🌿",
+        bg: "linear-gradient(135deg, #e5f2e6 0%, #215c45 100%)",
+        fg: "#ffffff",
+        name: "لوشن اللبان بالأعشاب الطبيعية",
+        desc: "تركيبة متوازنة تمنح البشرة نعومة حريرية وانتعاشاً.",
+        retailUsd: 17,
+        boxUsd: 158
+      },
+      {
+        id: "papaya-lotion",
+        cat: "lotion",
+        file: "IMG-20261224-WA0009.jpg",
+        tag: "لمسة البابايا",
+        badge: "🧡",
+        bg: "linear-gradient(135deg, #fde4cf 0%, #d96b27 100%)",
+        fg: "#ffffff",
+        name: "لوشن اللبان بالبابايا الطبيعي",
+        desc: "تركيبة غنية بخلاصة البابايا لترطيب أعمق وإشراقة حيوية.",
+        retailUsd: 18,
+        boxUsd: 168
+      },
+      {
+        id: "myrrh-toner",
+        cat: "toner",
+        file: "IMG-20261224-WA0014.jpg",
+        tag: "مرّ + لبان",
+        badge: "✨",
+        bg: "linear-gradient(135deg, #f7dec2 0%, #a44a1c 100%)",
+        fg: "#ffffff",
+        name: "تونر المر باللبان العُماني",
+        desc: "خطوة لطيفة في روتين العناية المسائي.",
+        retailUsd: 15,
+        boxUsd: 142
+      },
+      {
+        id: "omani-scrub",
+        cat: "care",
+        file: "IMG-20261224-WA0018.jpg",
+        tag: "150 مل",
+        badge: "🖤",
+        bg: "linear-gradient(135deg, #2d312f 0%, #151716 100%)",
+        fg: "#e8c781",
+        name: "سنفرة اللبان العُماني",
+        desc: "مزيج فاخر لتقشير البشرة بلطف وإزالة الخلايا الميتة.",
+        retailUsd: 19,
+        boxUsd: 178
+      },
+      {
+        id: "rose-cream",
+        cat: "care",
+        file: "IMG-20261224-WA0025.jpg",
+        tag: "ترطيب وشد",
+        badge: "🌸",
+        bg: "linear-gradient(135deg, #f9d8e2 0%, #b83b66 100%)",
+        fg: "#ffffff",
+        name: "كريم اللبان بالورد الطبيعي",
+        desc: "ترطيب كامل بعمق ولمسة ناعمة يومياً.",
+        retailUsd: 18,
+        boxUsd: 168
+      },
+      {
+        id: "omani-vaseline",
+        cat: "care",
+        file: "IMG-20261224-WA0029.jpg",
+        tag: "50 مل",
+        badge: "🛡️",
+        bg: "linear-gradient(135deg, #e7decb 0%, #143d2d 100%)",
+        fg: "#f4dca3",
+        name: "فازلين اللبان العُماني",
+        desc: "تغذية وحماية من الجفاف على مدار اليوم.",
+        retailUsd: 13,
+        boxUsd: 120
+      }
+    ];
+
+    const BUNDLES = [
+      {
+        id: "bundle-toner-trio",
+        title: "باقة التونر الثلاثية",
+        subtitle: "انتعاش • ورد • مرّ",
+        desc: "تونر الخيار + تونر الورد + تونر المر باللبان العُماني.",
+        priceUsd: 39,
+        boxUsd: 370,
+        theme: "emerald-grad",
+        accent: "text-[#e8c781]",
+        thumbs: ["IMG-20261224-WA0005.jpg", "IMG-20261224-WA0007.jpg", "IMG-20261224-WA0014.jpg"]
+      },
+      {
+        id: "bundle-lotion-duo",
+        title: "باقة اللوشن والترطيب",
+        subtitle: "أعشاب + بابايا",
+        desc: "لوشن الأعشاب الطبيعية + لوشن البابايا الطبيعي.",
+        priceUsd: 31,
+        boxUsd: 295,
+        theme: "bg-white border-2 border-[#d96b27] text-[#13281f]",
+        accent: "text-[#b85014]",
+        thumbs: ["IMG-20261224-WA0011.jpg", "IMG-20261224-WA0009.jpg"]
+      },
+      {
+        id: "bundle-royal-care",
+        title: "باقة العناية الملكية",
+        subtitle: "سنفرة + كريم + فازلين",
+        desc: "سنفرة اللبان العُماني + كريم الورد + فازلين اللبان.",
+        priceUsd: 44,
+        boxUsd: 415,
+        theme: "obsidian-grad text-white border border-[#e8c781]/60",
+        accent: "text-[#e8c781]",
+        thumbs: ["IMG-20261224-WA0018.jpg", "IMG-20261224-WA0025.jpg", "IMG-20261224-WA0029.jpg"]
+      },
+      {
+        id: "bundle-majlis-set",
+        title: "باقة الضيافة والروتين",
+        subtitle: "عيدان + تونر عُماني",
+        desc: "عيدان اللبان (10 روائح) + تونر اللبان العُماني.",
+        priceUsd: 24,
+        boxUsd: 228,
+        theme: "bg-[#efe4d0] border border-[#c69436]/60 text-[#13281f]",
+        accent: "text-[#8a621c]",
+        thumbs: ["IMG-20261224-WA0004.jpg", "IMG-20261224-WA0008.jpg"]
+      }
     ];
 
     let currency = "USD";
     let activeFilter = "all";
     let cart = [];
+
+    const EXTRA_GALLERY = [
+      "IMG-20261224-WA0006.jpg",
+      "IMG-20261224-WA0010.jpg",
+      "IMG-20261224-WA0012.jpg",
+      "IMG-20261224-WA0013.jpg",
+      "IMG-20261224-WA0015.jpg",
+      "IMG-20261224-WA0016.jpg",
+      "IMG-20261224-WA0017.jpg",
+      "IMG-20261224-WA0019.jpg",
+      "IMG-20261224-WA0021.jpg",
+      "IMG-20261224-WA0022.jpg",
+      "IMG-20261224-WA0023.jpg",
+      "IMG-20261224-WA0024.jpg",
+      "IMG-20261224-WA0026.jpg",
+      "IMG-20261224-WA0027.jpg",
+      "IMG-20261224-WA0028.jpg",
+      "IMG-20261224-WA0030.jpg",
+      "IMG-20261224-WA0031.jpg",
+      "IMG-20261224-WA0032.jpg",
+      "IMG-20261224-WA0033.jpg",
+      "IMG-20261224-WA0034.jpg",
+      "IMG-20261224-WA0035.jpg"
+    ];
 
     function fmt(usd) {
       const cfg = RATES[currency] || RATES.USD;
@@ -435,17 +684,30 @@
       const grid = document.getElementById("products-grid");
       const list = activeFilter === "all" ? CATALOG : CATALOG.filter((p) => p.cat === activeFilter);
       grid.innerHTML = list.map((p) => `
-        <article class="bg-white rounded-3xl p-5 border border-[#c99d48]/40 flex flex-col justify-between card-hover">
+        <article class="bg-white rounded-3xl p-4 border border-[#c69436]/35 flex flex-col justify-between card-hover">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-[11px] font-black px-2.5 py-1 rounded-full bg-[#ece1cb] text-[#123528]">${p.tag}</span>
-              <span class="text-[11px] font-bold text-[#8a621c]">جملة: ${fmt(p.boxUsd)}</span>
+            <div class="product-art mb-3.5">
+              <img
+                src="${IMAGE_BASE + encodeURIComponent(p.file)}"
+                alt="${p.name}"
+                loading="lazy"
+                onerror="this.style.display='none';"
+              />
+              <div class="product-art-fallback" style="background:${p.bg};color:${p.fg};">
+                <div class="text-2xl mb-1">${p.badge}</div>
+                <div class="text-xs font-black">${p.name}</div>
+                <div class="text-[10px] opacity-85 mt-0.5">${p.file}</div>
+              </div>
             </div>
-            <h3 class="text-lg font-black text-[#123528]">${p.name}</h3>
-            <p class="text-xs text-[#3d5c4e] mt-1.5 leading-relaxed">${p.desc}</p>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[11px] font-black px-2.5 py-1 rounded-full bg-[#efe4d0] text-[#143d2d]">${p.tag}</span>
+              <span class="text-[11px] font-bold text-[#8a621c]">كرتون: ${fmt(p.boxUsd)}</span>
+            </div>
+            <h3 class="text-base font-black text-[#143d2d]">${p.name}</h3>
+            <p class="text-xs text-[#3d5c4e] mt-1 leading-relaxed">${p.desc}</p>
           </div>
-          <div class="mt-5 pt-4 border-t border-[#c99d48]/20 flex items-center justify-between">
-            <div class="text-lg font-black text-[#123528]">${fmt(p.retailUsd)}</div>
+          <div class="mt-4 pt-3 border-t border-[#c69436]/20 flex items-center justify-between">
+            <div class="text-lg font-black text-[#143d2d]">${fmt(p.retailUsd)}</div>
             <button data-add-id="${p.id}" class="gold-grad px-4 py-2 rounded-xl text-xs font-black cursor-pointer">أضف للسلة</button>
           </div>
         </article>
@@ -453,6 +715,80 @@
 
       grid.querySelectorAll("[data-add-id]").forEach((btn) => {
         btn.addEventListener("click", () => addToCart(btn.dataset.addId));
+      });
+    }
+
+    function renderExtraGallery() {
+      const grid = document.getElementById("gallery-grid");
+      if (!grid) return;
+      grid.innerHTML = EXTRA_GALLERY.map((file, idx) => `
+        <div class="bg-white rounded-2xl p-2.5 border border-[#c69436]/30 card-hover flex flex-col justify-between">
+          <div class="relative aspect-square rounded-xl overflow-hidden bg-[#efe4d0] mb-2.5">
+            <img
+              src="${IMAGE_BASE + encodeURIComponent(file)}"
+              alt="منتج لبانيتنا ${idx + 1}"
+              loading="lazy"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none';"
+            />
+          </div>
+          <div class="flex items-center justify-between gap-2 px-1">
+            <span class="text-[11px] font-bold text-[#3d5c4e] truncate">${file.replace(".jpg", "")}</span>
+            <button data-ask-file="${file}" class="ask-file-btn gold-grad px-2.5 py-1 rounded-lg text-[10px] font-black cursor-pointer shrink-0">
+              استفسار
+            </button>
+          </div>
+        </div>
+      `).join("");
+
+      grid.querySelectorAll(".ask-file-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openWA(`السلام عليكم، أرغب بالاستفسار عن سعر وتفاصيل المنتج الظاهر في الصورة: ${btn.dataset.askFile}`);
+        });
+      });
+    }
+
+    function renderBundles() {
+      const grid = document.getElementById("bundles-grid");
+      if (!grid) return;
+      grid.innerHTML = BUNDLES.map((b) => `
+        <div class="${b.theme} rounded-3xl p-5 flex flex-col justify-between card-hover">
+          <div>
+            <div class="flex items-center gap-1.5 mb-3">
+              ${b.thumbs.map((fn) => `
+                <img
+                  src="${IMAGE_BASE + encodeURIComponent(fn)}"
+                  alt="${b.title}"
+                  loading="lazy"
+                  class="w-12 h-12 rounded-xl object-cover border border-white/40 bg-white/20"
+                  onerror="this.style.display='none';"
+                />
+              `).join("")}
+            </div>
+            <div class="text-[11px] font-black ${b.accent}">${b.subtitle}</div>
+            <h3 class="text-lg font-black mt-0.5">${b.title}</h3>
+            <p class="text-xs opacity-85 mt-1.5 leading-relaxed">${b.desc}</p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-current/15 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-base font-black ${b.accent}">${fmt(b.priceUsd)}</div>
+              <div class="text-[10px] opacity-75">جملة: ${fmt(b.boxUsd)}</div>
+            </div>
+            <button data-add-bundle="${b.id}" class="gold-grad px-3.5 py-2 rounded-xl text-xs font-black cursor-pointer">أضف الباقة</button>
+          </div>
+        </div>
+      `).join("");
+
+      grid.querySelectorAll("[data-add-bundle]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const b = BUNDLES.find((x) => x.id === btn.dataset.addBundle);
+          if (!b) return;
+          const existing = cart.find((c) => c.id === b.id);
+          if (existing) existing.qty += 1;
+          else cart.push({ id: b.id, name: b.title, priceUsd: b.priceUsd, qty: 1 });
+          renderCart();
+          document.getElementById("hero-status").textContent = "تمت إضافة «" + b.title + "» إلى السلة.";
+        });
       });
     }
 
@@ -515,6 +851,8 @@
       wsSel.innerHTML = CATALOG.map((p) => `<option value="${p.id}">${p.name} — كرتون ${fmt(p.boxUsd)}</option>`).join("");
 
       renderProducts();
+      renderExtraGallery();
+      renderBundles();
       renderCart();
       updateWholesale();
 
@@ -537,6 +875,7 @@
           el.textContent = fmt(Number(el.dataset.usd));
         });
         renderProducts();
+        renderBundles();
         renderCart();
         updateWholesale();
       });
